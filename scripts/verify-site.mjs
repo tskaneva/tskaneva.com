@@ -100,3 +100,12 @@ writeFileSync(join(root.pathname, 'sitemap.xml'),
 const robots = readFileSync(join(root.pathname, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${site}/sitemap.xml`)) throw new Error('robots.txt does not reference sitemap.xml');
 console.log(`Verified canonical URLs, internal links, JSON-LD, Open Graph images, icons and robots.txt for ${pages.length} pages; generated sitemap.xml.`);
+
+// security.txt (RFC 9116) must not expire; warn a month ahead so it gets renewed.
+const securityTxtPath = join(root.pathname, '.well-known', 'security.txt');
+if (existsSync(securityTxtPath)) {
+  const expires = new Date(readFileSync(securityTxtPath, 'utf8').match(/^Expires:\s*(\S+)/m)?.[1] ?? '');
+  if (Number.isNaN(expires.getTime())) throw new Error('security.txt has no valid Expires field');
+  const daysLeft = Math.floor((expires.getTime() - Date.now()) / 86_400_000);
+  if (daysLeft < 30) console.warn(`WARNING: .well-known/security.txt expires in ${daysLeft} days; update the Expires date.`);
+}
