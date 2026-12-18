@@ -1,0 +1,5 @@
+# Security contact for tskaneva.com (RFC 9116, https://securitytxt.org/)
+Contact: mailto:mail@tskaneva.com
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en, bg
+Canonical: https://tskaneva.com/.well-known/security.txt
