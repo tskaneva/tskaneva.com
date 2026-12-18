@@ -1,8 +1,11 @@
 ---
 import { site } from "../config/site";
+import { pageSchema } from "../config/schema";
 import ProfilePhoto from "../assets/profile_photo_tskaneva.jpg";
 import type { Locale } from "../i18n";
-import { ui } from "../i18n";
+import { alternateLocale, ui } from "../i18n";
+
+export type PageType = "WebPage" | "ProfilePage" | "CollectionPage" | "ContactPage";
 
 interface Props {
   title?: string;
@@ -10,9 +13,11 @@ interface Props {
   canonical?: string;
   image?: string;
   type?: "website" | "profile" | "article";
-  keywords?: string[];
   robots?: string;
-  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  /** schema.org type of the page in the JSON-LD graph. */
+  pageType?: PageType;
+  /** Extra JSON-LD nodes appended to the page graph (e.g. ScholarlyArticle). */
+  structuredData?: Record<string, unknown>[];
   locale?: Locale;
 }
 
@@ -22,66 +27,68 @@ const {
   canonical = Astro.url.pathname,
   image = ProfilePhoto.src,
   type = "website",
-  keywords = [],
   robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-  structuredData,
+  pageType = "WebPage",
+  structuredData = [],
   locale = "en",
 } = Astro.props;
 
 const copy = ui[locale];
+const identity = copy.identity;
+const isIndexable = !robots.includes("noindex");
 const pageTitle = title
-  ? title === copy.identity.fullName || title === copy.identity.brandName || title === `Dr. ${copy.identity.fullName}`
+  ? title === identity.fullName || title === identity.brandName || title === `Dr. ${identity.fullName}`
     ? title
-    : `${title} | ${copy.identity.brandName}`
+    : `${title} | ${identity.brandName}`
   : copy.seo.title;
 const pageDescription = description ?? copy.seo.description;
 const canonicalUrl = new URL(canonical, site.url).toString();
 const imageUrl = new URL(image, site.url).toString();
-const allKeywords = [...new Set([...copy.seo.keywords, ...keywords])];
-const sameAs = Object.values(site.social);
-const identity = ui[locale].identity;
+const isDefaultImage = image === ProfilePhoto.src;
+const profileImageUrl = new URL(ProfilePhoto.src, site.url).toString();
 
-const defaultStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.author,
-  url: site.url,
-  jobTitle: identity.position,
-  affiliation: {
-    "@type": "CollegeOrUniversity",
-    name: identity.institution,
-  },
-  knowsAbout: copy.seo.keywords.slice(1),
-  sameAs,
-};
-
-const jsonLd = structuredData ?? defaultStructuredData;
+const jsonLd = isIndexable
+  ? pageSchema({
+      locale,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
+      imageUrl: profileImageUrl,
+      pageType,
+      extra: structuredData,
+    })
+  : null;
 ---
 
 <title>{pageTitle}</title>
 <meta name="description" content={pageDescription} />
 <meta name="author" content={site.author} />
-<meta name="keywords" content={allKeywords.join(", ")} />
 <meta name="robots" content={robots} />
-<link rel="canonical" href={canonicalUrl} />
+{isIndexable && <link rel="canonical" href={canonicalUrl} />}
 
 <meta property="og:site_name" content={identity.fullName} />
 <meta property="og:locale" content={identity.ogLocale} />
+<meta property="og:locale:alternate" content={ui[alternateLocale(locale)].identity.ogLocale} />
 <meta property="og:type" content={type} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDescription} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={imageUrl} />
+{isDefaultImage && <meta property="og:image:width" content={String(ProfilePhoto.width)} />}
+{isDefaultImage && <meta property="og:image:height" content={String(ProfilePhoto.height)} />}
 <meta property="og:image:alt" content={identity.profileImageAlt} />
 
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content={isDefaultImage ? "summary" : "summary_large_image"} />
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={pageDescription} />
 <meta name="twitter:image" content={imageUrl} />
 
-<meta name="citation_author" content={site.author} />
-<meta name="profile:first_name" content="Tsvetelina" />
-<meta name="profile:last_name" content="Kaneva" />
-<meta name="profile:username" content="tskaneva" />
+{type === "profile" && (
+  <>
+    <meta property="profile:first_name" content={locale === "bg" ? "Цветелина" : "Tsvetelina"} />
+    <meta property="profile:last_name" content={locale === "bg" ? "Кънева" : "Kaneva"} />
+    <meta property="profile:username" content="tskaneva" />
+  </>
+)}
 
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

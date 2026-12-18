@@ -5,6 +5,7 @@ import PublicationCard from "../PublicationCard.astro";
 import { getCollection } from "astro:content";
 import type { Locale } from "../../i18n";
 import { localizedPath, ui } from "../../i18n";
+import { personId } from "../../config/schema";
 interface Props { locale?: Locale }
 const locale = Astro.props.locale ?? "en";
 const copy = ui[locale].publications;
@@ -21,6 +22,20 @@ const types = [...new Set(sortedPublications.map((pub) => pub.type))].sort();
 const indexes = [
   ...new Set(sortedPublications.flatMap((pub) => pub.indexed)),
 ].sort();
+const scholarlyArticles = sortedPublications.map((pub) => ({
+  "@type": pub.type === "Book" || pub.type === "Monograph" || pub.type === "Textbook" ? "Book" : pub.type === "PhD Dissertation" ? "Thesis" : "ScholarlyArticle",
+  name: pub.title.trim(),
+  datePublished: String(pub.year),
+  author: { "@id": personId },
+  creditText: pub.authors,
+  ...(pub.doi
+    ? {
+        identifier: { "@type": "PropertyValue", propertyID: "DOI", value: pub.doi },
+        sameAs: `https://doi.org/${pub.doi}`,
+      }
+    : {}),
+  ...(pub.links.length > 0 ? { url: pub.links[0].href } : {}),
+}));
 const typeLabel = (type: string) => copy.typeLabels[type as keyof typeof copy.typeLabels] ?? type;
 ---
 <MainLayout
@@ -28,7 +43,8 @@ const typeLabel = (type: string) => copy.typeLabels[type as keyof typeof copy.ty
     description={copy.summary}
     canonical={localizedPath(locale, "/publications")}
     locale={locale}
-    keywords={[...copy.keywords]}
+    pageType="CollectionPage"
+    structuredData={scholarlyArticles}
 >
     <PageShell>
         <Fragment slot="page-name">{copy.name}</Fragment>

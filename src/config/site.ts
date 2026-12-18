@@ -1,6 +1,8 @@
 export const site = {
   url: "https://tskaneva.com",
   author: "Tsvetelina Kaneva, PhD",
+  email: "mail@tskaneva.com",
+  institutionUrl: "https://www.uni-ruse.bg/",
   social: {
     googleScholar: "https://scholar.google.bg/citations?user=nq-Uo_AAAAAJ",
     scopus: "https://www.scopus.com/authid/detail.uri?authorId=57479684500",

@@ -10,6 +10,7 @@ const publicationSchema = z.object({
   title: z.string().trim().min(1),
   authors: z.string().min(1),
   venue: z.string().min(1),
+  doi: z.string().regex(/^10\.\d{4,9}\/\S+$/).optional(),
   indexed: z.array(z.string()).default([]),
   links: z.array(link).default([]),
 });
