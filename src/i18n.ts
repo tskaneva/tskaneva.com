@@ -202,9 +202,11 @@ export const ui = {
   },
 } as const;
 
+/** Returns a site path for the locale, always with a trailing slash (e.g. "/", "/bg/research/"). */
 export function localizedPath(locale: Locale, path = "/") {
-  const normalized = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
-  return locale === "en" ? normalized || "/" : `/bg${normalized}` || "/bg";
+  const trimmed = path.replace(/^\/+|\/+$/g, "");
+  const segments = [locale === "bg" ? "bg" : "", trimmed].filter(Boolean).join("/");
+  return segments ? `/${segments}/` : "/";
 }
 
 export function alternateLocale(locale: Locale): Locale {

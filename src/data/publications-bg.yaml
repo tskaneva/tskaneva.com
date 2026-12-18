@@ -1,4 +1,5 @@
 - id: "pub-001"
+  doi: "10.14569/ijacsa.2026.0170560"
   year: 2026
   type: "Article"
   title: " Methodology for Identifying Soiling on PV Panels Using RGB Images and Deep Learning"
@@ -12,6 +13,7 @@
       href: "https://thesai.org/Publications/ViewPaper?Volume=17&Issue=5&Code=IJACSA&SerialNo=60"
 
 - id: "pub-002"
+  doi: "10.1109/infoteh68759.2026.11477655"
   year: 2026
   type: "Conference Paper"
   title: "AI Knowledge and Usage Patterns in Primary and Secondary Education: An Empirical Survey"
@@ -22,6 +24,7 @@
   links: []
 
 - id: "pub-003"
+  doi: "10.1109/infoteh68759.2026.11477722"
   year: 2026
   type: "Conference Paper"
   title: "A Conceptual Model for an Intelligent Edge—Cloud Decision Support System for Residential Photovoltaic Management"
@@ -34,6 +37,7 @@
       href: "https://ieeexplore.ieee.org/document/11477722"
 
 - id: "pub-004"
+  doi: "10.1109/ciees66347.2025.11300007"
   year: 2025
   type: "Conference Paper"
   title: "Data Cleaning: Methods, Challenges, and Practices for Improving Data Quality"
@@ -44,6 +48,7 @@
   links: []
 
 - id: "pub-005"
+  doi: "10.1109/eeae65901.2025.11273202"
   year: 2025
   type: "Conference Paper"
   title: "Automatic Extraction and Analysis of Text and Stylistic Features of PDF Documents"
@@ -54,6 +59,7 @@
   links: []
 
 - id: "pub-006"
+  doi: "10.1109/siitme67657.2025.11293738"
   year: 2025
   type: "Conference Paper"
   title: "Deep Learning for PV Power Forecasting: An LSTM Approach for Residential Systems"
@@ -64,6 +70,7 @@
   links: []
 
 - id: "pub-007"
+  doi: "10.1109/eeae65901.2025.11273520"
   year: 2025
   type: "Conference Paper"
   title: "A Conceptual Model for a Photovoltaic Energy Monitoring and Forecasting System"
@@ -74,6 +81,7 @@
   links: []
 
 - id: "pub-008"
+  doi: "10.1109/siitme67657.2025.11293690"
   year: 2025
   type: "Conference Paper"
   title: "A Prototype IoT-Based Modular Electronic System for Home Automation"
@@ -84,6 +92,7 @@
   links: []
 
 - id: "pub-009"
+  doi: "10.1109/eeae65901.2025.11273598"
   year: 2025
   type: "Conference Paper"
   title: "Analysis of the Performance of Bifacial Photovoltaic Panels with Different Reflective Surfaces in Urban Conditions"
@@ -94,6 +103,7 @@
   links: []
 
 - id: "pub-010"
+  doi: "10.1109/elma65795.2025.11083462"
   year: 2025
   type: "Conference Paper"
   title: "A Multidisciplinary Project-Based Approach to Engineering Education: Design and Development of a Portable Music Player"
@@ -104,6 +114,7 @@
   links: []
 
 - id: "pub-011"
+  doi: "10.1109/elma65795.2025.11083438"
   year: 2025
   type: "Conference Paper"
   title: "An Educational Innovative Platform for Research and Training in Solar Energy"
@@ -114,6 +125,7 @@
   links: []
 
 - id: "pub-012"
+  doi: "10.3390/en18154055"
   year: 2025
   type: "Journal Article"
   title: "24 Hours Ahead Forecasting of the Power Consumption in an Industrial Pig Farm Using Deep Learning"
@@ -125,6 +137,7 @@
   links: []
 
 - id: "pub-013"
+  doi: "10.3390/app15147835"
   year: 2025
   featured: true
   type: "Journal Article"
@@ -137,6 +150,7 @@
   links: []
 
 - id: "pub-014"
+  doi: "10.3390/a18050287"
   year: 2025
   type: "Journal Article"
   title: "Generation of Realistic Synthetic Load Profile Based on the Markov Chains Theory: Methodology and Case Studies"
@@ -147,6 +161,7 @@
     - "Scopus"
   links: []
 - id: "pub-015"
+  doi: "10.1109/ciees62939.2024.10811326"
   year: 2024
   type: "Conference Paper"
   title: "Analysis of Energy Potential of Micro Wind Turbines at Three Locations in the Central-Eastern Part of the Bulgarian Danube River Region"
@@ -157,6 +172,7 @@
   links: []
 
 - id: "pub-016"
+  doi: "10.1109/ciees62939.2024.10811399"
   year: 2024
   type: "Conference Paper"
   title: "Analysis of the PV Energy Potential in the Bulgarian Danube River Region between Ruse and Silistra"
@@ -177,6 +193,7 @@
   links: []
 
 - id: "pub-018"
+  doi: "10.1109/ciees62939.2024.10811442"
   year: 2024
   type: "Conference Paper"
   title: "An Overview of Monitoring Systems, Methods, and Technologies for Hybrid Renewable Energy Sources"
@@ -187,6 +204,7 @@
   links: []
 
 - id: "pub-019"
+  doi: "10.1109/siitme63973.2024.10814871"
   year: 2024
   type: "Conference Paper"
   title: "Application of IoT Technologies as a University Project for Students: Challenges and Possibilities"
@@ -197,6 +215,7 @@
   links: []
 
 - id: "pub-020"
+  doi: "10.1109/siitme63973.2024.10814907"
   year: 2024
   type: "Conference Paper"
   title: "Conceptual Model of a Parking System with Automatic License Plate Recognition"
@@ -207,6 +226,7 @@
   links: []
 
 - id: "pub-021"
+  doi: "10.1109/ismsit63511.2024.10757274"
   year: 2024
   type: "Conference Paper"
   title: "Study of the Application of Logistic Regression and Naïve Bayes Algorithms for Automatic Classification of User Reviews in Bulgarian"
@@ -217,6 +237,7 @@
   links: []
 
 - id: "pub-022"
+  doi: "10.1109/ismsit63511.2024.10757282"
   year: 2024
   type: "Conference Paper"
   title: "Comparing Different Evaluation Metrics with the Grid Search Method for Classification of Highly Imbalanced Data"
@@ -267,6 +288,7 @@
   links: []
 
 - id: "pub-027"
+  doi: "10.14569/ijacsa.2024.0151154"
   year: 2024
   type: "Journal Article"
   title: "Evaluation of the Optimal Features and Machine Learning Algorithms for Energy Yield Forecasting of a Rural Rooftop PV Installation"
@@ -278,6 +300,7 @@
   links: []
 
 - id: "pub-028"
+  doi: "10.3390/app14177599"
   year: 2024
   type: "Journal Article"
   title: "Identification of Pasture Degradation Using Remote Sensing Data and Machine Learning: A Case Study of Obichnik"

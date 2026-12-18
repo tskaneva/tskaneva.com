@@ -12,9 +12,8 @@ import AwardSiitme from '../../assets/siitme.png';
 import AwardSees from '../../assets/sees.png';
 import IeeeLogo from '../../assets/ieee-logo.svg';
 import IeeeStudentBranchLogo from '../../assets/sb-ieee-logo.png';
-import { site } from '../../config/site';
 import { profileLinks } from '../../config/site';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { Locale } from '../../i18n';
 import { localizedPath, ui } from '../../i18n';
 import SocialLinks from '../SocialLinks.astro';
@@ -32,6 +31,15 @@ const awardImages = {
 	"/src/assets/siitme.png": AwardSiitme,
 	"/src/assets/sees.png": AwardSees,
 };
+// Resized, lazily loaded versions for the enlarge dialog (originals are up to 1.7 MB).
+const awardLargeImages = Object.fromEntries(
+	await Promise.all(
+		Object.entries(awardImages).map(async ([key, image]) => [
+			key,
+			await getImage({ src: image, width: Math.min(image.width, 1200), format: "webp" }),
+		]),
+	),
+);
 const selectedPublications = (locale === "bg" ? publicationsBg : publicationsEn)
 	.filter((publication) => publication.featured)
 	.sort((a, b) => b.year - a.year || a.id.localeCompare(b.id));
@@ -46,21 +54,6 @@ const formatAwardDate = (date: string | number | Date) => {
 		day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
 	}).format(new Date(`${value}T00:00:00Z`));
 };
-const profileStructuredData = {
-	"@context": "https://schema.org",
-	"@type": "Person",
-	name: data.names,
-	url: site.url,
-	image: new URL(ProfilePhoto.src, site.url).toString(),
-	jobTitle: ui[locale].identity.position,
-	affiliation: {
-		"@type": "CollegeOrUniversity",
-		name: ui[locale].identity.institution,
-	},
-	description: data.subtitle,
-	knowsAbout: data.research_areas,
-	sameAs: profileLinks.map((link) => link.href),
-};
 
 
 ---
@@ -72,8 +65,7 @@ const profileStructuredData = {
 	locale={locale}
 	image={ProfilePhoto.src}
 	type="profile"
-	keywords={data.research_areas}
-	structuredData={profileStructuredData}
+	pageType="ProfilePage"
 >
 	<PageShell>
 		<div slot="left-column">
@@ -230,7 +222,7 @@ const profileStructuredData = {
 											</button>
 											<dialog class="award-image-dialog" data-award-dialog={awardIndex} aria-label={award.title}>
 												<button type="button" class="award-image-close" data-close-award aria-label={locale === "bg" ? "Затвори" : "Close"}>×</button>
-												<img src={awardImages[award.image as keyof typeof awardImages].src} alt={award.title} />
+												<img src={awardLargeImages[award.image].src} {...awardLargeImages[award.image].attributes} alt={award.title} />
 											</dialog>
 										</>
 										: null}

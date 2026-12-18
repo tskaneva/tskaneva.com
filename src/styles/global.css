@@ -141,6 +141,8 @@ a.language-switch:focus-visible {
 
 .award-image-dialog img {
   display: block;
+  width: auto;
+  height: auto;
   max-width: calc(92vw - 2rem);
   max-height: calc(92vh - 2rem);
   object-fit: contain;

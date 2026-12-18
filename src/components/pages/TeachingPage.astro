@@ -25,7 +25,6 @@ const renderedCourses = await Promise.all(sortedCourses.map(async (entry) => ({
     description={copy.summary}
     canonical={localizedPath(locale, "/teaching")}
     locale={locale}
-    keywords={[...copy.keywords]}
 >
     <PageShell>
         <Fragment slot="page-name">{copy.name}</Fragment>

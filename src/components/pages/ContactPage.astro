@@ -10,7 +10,7 @@ interface Props { locale?: Locale }
 const locale = Astro.props.locale ?? "en";
 const copy = ui[locale].contact;
 ---
-<MainLayout title={copy.name} description={copy.summary} canonical={localizedPath(locale, "/contact")} locale={locale}>
+<MainLayout title={copy.name} description={copy.summary} canonical={localizedPath(locale, "/contact")} locale={locale} pageType="ContactPage">
   <PageShell>
     <Fragment slot="page-name">{copy.name}</Fragment>
     <Fragment slot="page-title">{copy.title}</Fragment>

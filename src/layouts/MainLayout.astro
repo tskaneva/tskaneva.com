@@ -2,10 +2,12 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import SEO from '../components/SEO.astro';
+import type { PageType } from '../components/SEO.astro';
 import Footer from '../components/Footer.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
 import type { Locale } from '../i18n';
 import { localizedPath } from '../i18n';
+import { site } from '../config/site';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -14,13 +16,15 @@ interface Props {
   canonical?: string;
   image?: string;
   type?: "website" | "profile" | "article";
-  keywords?: string[];
   robots?: string;
-  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  pageType?: PageType;
+  structuredData?: Record<string, unknown>[];
   locale?: Locale;
+  /** Set to false on pages without a language counterpart (e.g. 404). */
+  alternates?: boolean;
 }
 
-const seo = Astro.props;
+const { alternates = true, ...seo } = Astro.props;
 const locale = Astro.props.locale ?? "en";
 const currentPath = Astro.url.pathname.replace(/^\/bg(?=\/|$)/, "") || "/";
 ---
@@ -55,10 +59,15 @@ const currentPath = Astro.url.pathname.replace(/^\/bg(?=\/|$)/, "") || "/";
     )}
     <ClientRouter />
     <SEO {...seo} />
-    <link rel="alternate" hreflang="en" href={new URL(localizedPath("en", currentPath), "https://tskaneva.com")} />
-    <link rel="alternate" hreflang="bg" href={new URL(localizedPath("bg", currentPath), "https://tskaneva.com")} />
-    <link rel="alternate" hreflang="x-default" href={new URL(localizedPath("en", currentPath), "https://tskaneva.com")} />
-    <link rel="icon" href="/favicon.ico" />
+    {alternates && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(localizedPath("en", currentPath), site.url)} />
+        <link rel="alternate" hreflang="bg" href={new URL(localizedPath("bg", currentPath), site.url)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(localizedPath("en", currentPath), site.url)} />
+      </>
+    )}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body class="flex min-h-screen flex-col bg-[#fafbfa] text-gray-900 antialiased">
     <Header locale={locale} />
