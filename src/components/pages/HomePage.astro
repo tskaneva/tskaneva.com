@@ -79,7 +79,7 @@ const profileStructuredData = {
 		<div slot="left-column">
 			<div class="mb-6 max-w-[220px]">
 				<Image src={ProfilePhoto}
-						alt={ui[locale].identity.fullName} loading="eager"
+						alt={ui[locale].identity.fullName} loading="eager" fetchpriority="high"
 				class="mx-auto block h-auto w-full object-contain lg:mx-0"/>
 			</div>
 
